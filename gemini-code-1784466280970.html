@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core.X | Deep Earth Mineralogy</title>
+    <style>
+        /* --- DESIGN SYSTEM & UPDATED DARK BLUE GRADIENT --- */
+        :root {
+            --bg-deep: #060b16; 
+            --bg-card: #0f172a; 
+            --accent-glow: #00ffcc;
+            --accent-purple: #3b82f6; 
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-family: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* --- BACKGROUND --- */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #060b16 100%);
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: starMovement 120s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes starMovement {
+            from { background-position: 0 0, 40px 60px, 130px 270px; }
+            to { background-position: 550px 1100px, 390px 760px, 630px 870px; }
+        }
+
+        .landscape-silhouette {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.25;
+            background: linear-gradient(to top, #00ffcc22 0%, transparent 100%);
+        }
+
+        .landscape-silhouette::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: repeat-x bottom;
+            background-image: 
+                linear-gradient(35deg, transparent 45%, #0f172a 45%, #0f172a 55%, transparent 55%),
+                linear-gradient(-45deg, transparent 40%, #0f172a 40%, #0f172a 60%, transparent 60%);
+            background-size: 300px 150px, 400px 200px;
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(6, 11, 22, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--accent-glow);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--accent-glow);
+            color: var(--accent-glow);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent-glow);
+            color: var(--bg-deep);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            border-color: #fff;
+            color: #fff;
+            box-shadow: none;
+        }
+
+        .nav-btn.secondary:hover {
+            background: #fff;
+            color: var(--bg-deep);
+        }
+
+        .nav-btn.admin-btn {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+            box-shadow: none;
+        }
+        .nav-btn.admin-btn:hover {
+            background: var(--accent-purple);
+            color: #fff;
+            box-shadow: 0 0 15px var(--accent-purple);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            letter-spacing: 6px;
+            background: linear-gradient(45deg, #fff, #3b82f6, var(--accent-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 650px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .hero-btn-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* --- MAIN CONTAINER & ARTICLES --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--accent-purple);
+            padding-left: 15px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* --- ADMIN PANEL COMPONENT --- */
+        .admin-panel {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px dashed var(--accent-purple);
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 4px;
+            display: none; 
+        }
+
+        .admin-panel h3 {
+            margin-bottom: 15px;
+            color: var(--accent-glow);
+            font-size: 1.2rem;
+        }
+
+        .admin-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-input {
+            background: rgba(6, 11, 22, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px;
+            font-family: var(--font-family);
+            flex: 1;
+            min-width: 200px;
+            outline: none;
+        }
+
+        .admin-input:focus {
+            border-color: var(--accent-purple);
+        }
+
+        .admin-textarea {
+            min-height: 80px;
+            flex-basis: 100%;
+        }
+
+        /* --- GRID & CARDS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            padding: 25px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-glow));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 204, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-tag {
+            color: var(--accent-glow);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            outline: none;
+        }
+
+        /* Admin-only edit controls */
+        .card-actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: transparent;
+            font-family: var(--font-family);
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-delete {
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+        .btn-delete:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        /* --- FULL-FRAME DOCK OVERLAY --- */
+        .full-frame-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(6, 11, 22, 0.98);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            padding: 40px 20px;
+        }
+
+        .full-frame-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .reader-container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .reader-container .card-tag {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .reader-container h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            border-bottom: 2px solid var(--accent-purple);
+            padding-bottom: 10px;
+            outline: none;
+        }
+
+        .reader-container p {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            line-height: 1.8;
+            outline: none;
+        }
+
+        .close-reader-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: 1px solid var(--accent-glow);
+            color: var(--accent-glow);
+            padding: 5px 15px;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .close-reader-btn:hover {
+            background: var(--accent-glow);
+            color: var(--bg-deep);
+        }
+
+        /* Style tweaks when fields are active inline edit targets */
+        .reader-container h2[contenteditable="true"], 
+        .reader-container p[contenteditable="true"] {
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px dashed var(--accent-glow);
+            padding: 4px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 100px;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: #04070e;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .instagram-link {
+            color: var(--accent-glow);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .instagram-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="stars"></div>
+    </div>
+    <div class="landscape-silhouette"></div>
+
+    <!-- Header Navigation -->
+    <header class="nav-bar">
+        <div class="logo">Core<span>.X</span></div>
+        <div class="nav-right">
+            <a href="#" class="nav-btn" onclick="scrollToTop()">[ Main Page ]</a>
+            <button class="nav-btn admin-btn" id="adminGateBtn" onclick="handleAdminGateway()">[ Admin Login ]</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>COREX</h1>
+        <h2>Exploring the Business of Minerals</h2>
+        <p>From Iron Ore to Rare Earths, discover how minerals shape industries, economies and the future.</p>
+        
+        <div class="hero-btn-container">
+            <a href="#minerals" class="nav-btn">[ Explore Articles ]</a>
+            <a href="https://www.instagram.com/core.x111?igsh=d2JsZ2MxNWpheDN4" target="_blank" class="nav-btn secondary">[ Instagram ]</a>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="main-container" id="minerals">
+        
+        <!-- Admin Creation Panel -->
+        <section class="admin-panel" id="adminPanel">
+            <h3>[ TERMINAL ACCESS: ADD LOG ENTRY ]</h3>
+            <div class="admin-form">
+                <input type="text" id="newTag" class="admin-input" placeholder="Category (e.g. Silicates)">
+                <input type="text" id="newTitle" class="admin-input" placeholder="Log Title">
+                <textarea id="newDesc" class="admin-input admin-textarea" placeholder="Mineral description details..."></textarea>
+                <button class="nav-btn" onclick="addNewLog()">[ Execute Injection ]</button>
+            </div>
+        </section>
+
+        <div class="section-header">
+            <h2 class="section-title">Latest Mineral Analyses</h2>
+        </div>
+        
+        <!-- Log Grid Displaying Only Topics -->
+        <div class="grid" id="logGrid"></div>
+    </main>
+
+    <!-- FULL-FRAME OVERLAY READER MODULE -->
+    <div class="full-frame-overlay" id="frameOverlay">
+        <div class="reader-container" id="readerContainer">
+            <!-- Populated dynamically via JS -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Core.X Project. Built out of pure mineralogical passion.</p>
+        <p>Follow the daily updates live on <a class="instagram-link" href="https://www.instagram.com/core.x111?igsh=d2JsZ2MxNWpheDN4" target="_blank">Instagram @core.x111</a></p>
+    </footer>
+
+    <script>
+        // Seed logs database
+        const defaultLogs = [
+            { id: 1, tag: "Silicates", title: "01. Black Tourmaline", desc: "Deep crystalline structures capable of high-density energy grounding. Known for its completely opaque, triangular prism formations that capture absolute shadows." },
+            { id: 2, tag: "Halides", title: "02. Fluorite Matrix", desc: "Exhibiting perfect isometric cleavage. Under UV frequencies, it reveals structural glowing phenomena that shift from deep purples to vibrant teals." },
+            { id: 3, tag: "Oxides", title: "03. Iridescent Hematite", desc: "A raw iron metallic luster variant displaying botryoidal formations. The surface interference patterns create a natural, oil-slick spectrum effect." }
+        ];
+
+        let logs = JSON.parse(localStorage.getItem('corex_logs')) || defaultLogs;
+        let isAdmin = false;
+        let currentViewingLogId = null;
+
+        // Render clean topic preview index
+        function renderLogs() {
+            const grid = document.getElementById('logGrid');
+            grid.innerHTML = '';
+
+            logs.forEach(log => {
+                const article = document.createElement('article');
+                article.className = 'card';
+                // Clicking anywhere on the preview opens the full-frame reader
+                article.setAttribute('onclick', `openFullFrame(${log.id})`);
+                
+                article.innerHTML = `
+                    <span class="card-tag">${log.tag}</span>
+                    <h3>${log.title}</h3>
+                    ${isAdmin ? `
+                    <div class="card-actions" onclick="event.stopPropagation()">
+                        <button class="action-btn btn-delete" onclick="deleteLog(${log.id})">[ Wipe Data ]</button>
+                    </div>
+                    ` : ''}
+                `;
+                grid.appendChild(article);
+            });
+        }
+
+        // Open specific log inside the Full-Frame frame panel
+        function openFullFrame(id) {
+            const log = logs.find(item => item.id === id);
+            if (!log) return;
+
+            currentViewingLogId = id;
+            const reader = document.getElementById('readerContainer');
+            
+            reader.innerHTML = `
+                <button class="close-reader-btn" onclick="closeFullFrame()">[ Close ]</button>
+                <span class="card-tag">${log.tag}</span>
+                <h2 id="viewTitle" contenteditable="${isAdmin}" onblur="saveActiveEdits('title', this.innerText)">${log.title}</h2>
+                <p id="viewDesc" contenteditable="${isAdmin}" onblur="saveActiveEdits('desc', this.innerText)">${log.desc}</p>
+            `;
+
+            document.getElementById('frameOverlay').classList.add('active');
+        }
+
+        function closeFullFrame() {
+            document.getElementById('frameOverlay').classList.remove('active');
+            currentViewingLogId = null;
+            renderLogs(); // Re-render standard dashboard
+        }
+
+        // Handle direct text updates from inside the full frame reader layout
+        function saveActiveEdits(field, contents) {
+            if (!currentViewingLogId) return;
+            const log = logs.find(item => item.id === currentViewingLogId);
+            if (log) {
+                log[field] = contents;
+                saveData();
+            }
+        }
+
+        // Access Gatekeeper Terminal Login
+        function handleAdminGateway() {
+            if (isAdmin) {
+                isAdmin = false;
+                document.getElementById('adminPanel').style.display = 'none';
+                document.getElementById('adminGateBtn').innerText = '[ Admin Login ]';
+                if (document.getElementById('frameOverlay').classList.contains('active')) {
+                    // Refresh fields if looking at frame while toggling off
+                    openFullFrame(currentViewingLogId);
+                }
+                renderLogs();
+            } else {
+                const check = prompt("ENTER ACCESS KEY:");
+                if (check === "admin123") { // Password remains admin123
+                    isAdmin = true;
+                    document.getElementById('adminPanel').style.display = 'block';
+                    document.getElementById('adminGateBtn').innerText = '[ Exit Terminal ]';
+                    if (document.getElementById('frameOverlay').classList.contains('active')) {
+                        openFullFrame(currentViewingLogId);
+                    }
+                    renderLogs();
+                } else if (check !== null) {
+                    alert("ACCESS DENIED");
+                }
+            }
+        }
+
+        // Write a new item
+        function addNewLog() {
+            const tagInput = document.getElementById('newTag');
+            const titleInput = document.getElementById('newTitle');
+            const descInput = document.getElementById('newDesc');
+
+            if (!titleInput.value || !newDesc.value) {
+                alert("Missing Title or Content Core data.");
+                return;
+            }
+
+            const newLog = {
+                id: Date.now(),
+                tag: tagInput.value || "General",
+                title: titleInput.value,
+                desc: descInput.value
+            };
+
+            logs.push(newLog);
+            saveData();
+            renderLogs();
+
+            tagInput.value = '';
+            titleInput.value = '';
+            descInput.value = '';
+        }
+
+        function deleteLog(id) {
+            if(confirm("Confirm destructive data wipe?")) {
+                logs = logs.filter(log => log.id !== id);
+                saveData();
+                renderLogs();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('corex_logs', JSON.stringify(logs));
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Start App
+        renderLogs();
+    </script>
+</body>
+</html>
